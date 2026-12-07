@@ -272,6 +272,56 @@ footer { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
 
 .scene .lead { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
+
+/* contact sheet and full-screen scenes */
+.sc-sheet { --sbg: linear-gradient(var(--p-bg0), var(--p-bg1)); }
+.sheet-note { margin: -8px 0 24px; max-width: 60ch; }
+.strip { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; padding: 40px 22px; background: color-mix(in srgb, var(--p-bg0) 80%, #000); border: 1px solid var(--line); }
+.strip::before, .strip::after { content: ""; position: absolute; left: 10px; right: 10px; height: 10px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--p-ink) 22%, transparent) 0 12px, transparent 12px 28px); border-radius: 2px; }
+.strip::before { top: 14px; } .strip::after { bottom: 14px; }
+.cell { display: flex; flex-direction: column; gap: 12px; text-align: left; background: transparent; border: 0; padding: 0; cursor: pointer; min-width: 0; color: var(--ink); font: inherit; touch-action: manipulation; }
+.cell .shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--p-bg1); outline: 1px solid var(--line); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), outline-color 150ms ease; }
+.cell .shot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cell .play { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; background: color-mix(in srgb, var(--p-bg0) 85%, transparent); font-size: 0.8125rem; font-weight: 600; }
+.cell .play::before { content: ""; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent var(--p-a); }
+.cell:active .shot { transform: scale(0.985); }
+@media (hover: hover) and (pointer: fine) { .cell:hover .shot { outline-color: var(--p-a); } }
+.cell:focus-visible { outline: none; }
+.cell:focus-visible .shot { outline: 2px solid var(--p-a); outline-offset: 2px; }
+.cell .ft { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.01em; }
+.cell .fq { color: var(--muted); font-size: 0.9375rem; max-width: 52ch; }
+.theater { position: fixed; inset: 0; z-index: 100; color: var(--ink); --ink: var(--p-ink); --muted: var(--p-mu); --line: color-mix(in srgb, var(--p-ink) 18%, transparent); --accent: var(--p-a); --surface: color-mix(in srgb, var(--p-bg0) 80%, transparent); background: var(--p-bg0); clip-path: inset(var(--ct, 0px) var(--cr, 0px) var(--cb, 0px) var(--cl, 0px)); transition: clip-path 420ms cubic-bezier(0.23, 1, 0.32, 1); overflow: hidden; }
+.theater[hidden] { display: none; }
+.theater.open { clip-path: inset(0 0 0 0); }
+.theater canvas.bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.theater .lb { position: absolute; left: 0; right: 0; height: clamp(34px, 8vh, 72px); background: #000; z-index: 2; transform: scaleY(0); transition: transform 420ms 120ms cubic-bezier(0.23, 1, 0.32, 1); pointer-events: none; }
+.theater .lb.t { top: 0; transform-origin: top; } .theater .lb.b { bottom: 0; transform-origin: bottom; }
+.theater.open .lb { transform: scaleY(1); }
+.th-close { position: absolute; z-index: 5; top: max(14px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); min-height: 44px; padding: 0 16px; font: 500 0.9375rem/1 var(--font-body); color: #f4f6fb; background: rgba(8, 12, 24, 0.85); border: 1px solid rgba(244, 246, 251, 0.5); cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.th-close:active { transform: scale(0.97); }
+.th-close:focus-visible, .th-nav button:focus-visible { outline: 2px solid var(--p-a); outline-offset: 3px; }
+.lower { position: absolute; z-index: 4; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(clamp(34px, 8vh, 72px) + 18px); width: min(440px, calc(100% - 32px)); max-height: calc(100% - clamp(34px, 8vh, 72px) * 2 - 90px); overflow-y: auto; background: var(--surface); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; opacity: 0; transform: translateY(10px); transition: opacity 360ms 280ms ease-out, transform 360ms 280ms cubic-bezier(0.23, 1, 0.32, 1); }
+.theater.open .lower { opacity: 1; transform: none; }
+.lower h2 { font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.015em; }
+.lower .ask { font-family: var(--font-display); font-style: italic; font-size: 1.1875rem; line-height: 1.35; }
+.lower dl { display: flex; flex-direction: column; gap: 10px; }
+.lower dt { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+.lower dd { margin: 2px 0 0; font-size: 0.9375rem; }
+.lower .flow { font-size: 0.875rem; }
+.lower .exif { margin-top: 0; }
+.lower .tools { position: sticky; bottom: -20px; background: var(--p-bg0); padding: 10px 0 20px; margin-bottom: -20px; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.lower .act { min-height: 44px; padding: 0 16px; font: 500 0.9375rem/1 var(--font-body); color: var(--ink); background: transparent; border: 1px solid var(--accent); cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.lower .act:active { transform: scale(0.97); }
+.lower .act:focus-visible { outline: 2px solid var(--p-a); outline-offset: 3px; }
+.th-nav { position: absolute; z-index: 5; top: max(14px, env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); display: flex; gap: 8px; }
+.lower .nav-unused { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.th-nav button { min-height: 44px; padding: 0 12px; font: 500 0.875rem/1 var(--font-body); color: #f4f6fb; background: rgba(8, 12, 24, 0.85); border: 1px solid rgba(244, 246, 251, 0.5); cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease; }
+.th-nav button:active { transform: scale(0.97); }
+.th-nav button[aria-pressed="true"] { background: #f4f6fb; color: #0b1020; }
+@media (max-width: 480px) { .th-nav { gap: 6px; } .th-nav button { padding: 0 9px; font-size: 0.8125rem; } .th-close { padding: 0 12px; } }
+@media (max-width: 859px) { .strip { grid-template-columns: minmax(0, 1fr); padding-inline: 14px; } .lower { max-height: 56%; } }
+@media (prefers-reduced-motion: reduce) { .theater, .theater .lb, .lower { transition: none; } }
+
 /* motion: one page-load entrance, nothing scroll-triggered */
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
@@ -297,7 +347,7 @@ footer { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
 <a class="skip" href="#main">Skip to content</a>
 <button class="pause" id="pause" type="button" aria-pressed="false">Pause motion</button>
 <header class="hero" id="top">
-  <canvas id="world" role="img" aria-label="A live 3D landscape with moving clouds and swaying grass. A cartoon version of Varshith stands in the middle."></canvas>
+  <canvas id="world" role="img" aria-label="A live 3D landscape with moving clouds and swaying grass."></canvas>
   <div class="in hero-in">
     <div class="bar">
       <span class="k">Portfolio, Dublin</span>
@@ -310,7 +360,7 @@ footer { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
     </div>
     <div class="hero-copy">
       <h1>Sai Krishna Varshith</h1>
-      <p class="lede">I build AI and data projects, and I make them clear and visual.</p>
+      <p class="lede">I build AI and data projects, and I make them clear and visual. I also shoot photo and video.</p>
       <div class="cta">
         <a class="btn" href="#contact">Get in touch</a>
         <a class="btn ghost" href="#work">See the work</a>
@@ -336,106 +386,19 @@ footer { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
 </header>
 
 <main id="main" tabindex="-1">
-  <div class="scene sc-head" id="work"><div class="in scene-in compact"><div class="sec-head">
+  <section class="scene sc-sheet" id="work">
+    <div class="in scene-in col">
+      <div class="sec-head">
       <h2>Four projects, each starting from a question</h2>
       <p>Each one covers what I asked, what I built and what it showed. The code for the four main projects is on GitHub.</p>
-    </div></div></div>
-  <section class="scene sc-steam">
-    <canvas class="bg" aria-hidden="true"></canvas>
-    <div class="in scene-in">
-<article class="frame panel">
-      <div class="lead">
-          <span class="k">Forecasting and data pipeline</span>
-          <h3>Steam player-count forecasting</h3>
-          <p class="ask">Can player counts for Steam games be forecast reliably, and which model does it best?</p>
-        </div>
-        <dl>
-          <div><dt>Built</dt><dd>An end-to-end pipeline, from automated data collection to a custom TCN-Attention hybrid model benchmarked against standard baselines.</dd></div>
-          <div><dt>Outcome</dt><dd>The hybrid outperformed every baseline it was compared against.</dd></div>
-        </dl>
-      <ol class="flow" aria-label="Pipeline stages">
-        <li>Collect, automated</li><li>Store, VM-hosted database</li><li>Preprocess</li><li>Model</li><li>Compare to baselines</li>
-      </ol>
-      <a class="code" href="https://github.com/varshitht87/Steam-Player-Count-Forecasting-using-Deep-Learning" aria-label="Steam forecasting code on GitHub">Code on GitHub</a>
-        <div class="exif">
-        <div><span class="ek">STACK</span><span class="ev">Python, SQL, Pandas</span></div>
-        <div><span class="ek">METHOD</span><span class="ev">TCN-Attention hybrid</span></div>
-        <div><span class="ek">DOMAIN</span><span class="ev">Forecasting</span></div>
-      </div>
-      <div class="tools"><button class="act" type="button" data-act>Move the forecast start</button><span class="sim">Illustration, not project results.</span></div>
-    </article>
     </div>
-  </section>
-  <section class="scene sc-fin">
-    <canvas class="bg" aria-hidden="true"></canvas>
-    <div class="in scene-in">
-<article class="frame panel">
-        <div>
-          <span class="k">Text mining and application</span>
-          <h3>FinQuery, financial news topics</h3>
+      <p class="sim sheet-note">Each frame is a live still. Open one to play its scene. The scenes are illustrations drawn for this page, not project results.</p>
+      <div class="strip">
+        <button class="cell" type="button" aria-label="Play scene: Steam player-count forecasting"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Forecasting and data pipeline</span><span class="ft">Steam player-count forecasting</span><span class="fq">Can player counts for Steam games be forecast reliably, and which model does it best?</span></button>
+        <button class="cell" type="button" aria-label="Play scene: FinQuery, financial news topics"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Text mining and application</span><span class="ft">FinQuery, financial news topics</span><span class="fq">What is the financial news talking about right now, and can headlines be grouped into topics automatically?</span></button>
+        <button class="cell" type="button" aria-label="Play scene: YouTube virality across regions"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Prediction and ensembles</span><span class="ft">YouTube virality across regions</span><span class="fq">What separates videos that go viral from those that do not, and does it change by region?</span></button>
+        <button class="cell" type="button" aria-label="Play scene: Tram dispatch optimisation"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Reinforcement learning</span><span class="ft">Tram dispatch optimisation</span><span class="fq">Can an agent learn to dispatch trams better than a fixed schedule?</span></button>
         </div>
-        <p class="ask">What is the financial news talking about right now, and can headlines be grouped into topics automatically?</p>
-        <dl>
-          <div><dt>Built</dt><dd>A Streamlit app that pulls live financial news headlines and clusters them into topics using TF-IDF and LDA.</dd></div>
-          <div><dt>Outcome</dt><dd>A working tool that turns a stream of headlines into readable topic groups.</dd></div>
-        </dl>
-        <ol class="flow" aria-label="Stages"><li>Live headlines</li><li>TF-IDF and LDA</li><li>Topics in Streamlit</li></ol>
-        <a class="code" href="https://github.com/varshitht87/FinQuery" aria-label="FinQuery code on GitHub">Code on GitHub</a>
-        <div class="exif">
-          <div><span class="ek">STACK</span><span class="ev">Python, Streamlit</span></div>
-          <div><span class="ek">METHOD</span><span class="ev">TF-IDF, LDA topic modelling</span></div>
-          <div><span class="ek">DOMAIN</span><span class="ev">Financial news</span></div>
-        </div>
-        <div class="tools"><button class="act" type="button" data-act>Group or shuffle headlines</button><span class="sim">Illustration, not project results.</span></div>
-    </article>
-    </div>
-  </section>
-  <section class="scene sc-yt">
-    <canvas class="bg" aria-hidden="true"></canvas>
-    <div class="in scene-in">
-<article class="frame panel">
-        <div>
-          <span class="k">Prediction and ensembles</span>
-          <h3>YouTube virality across regions</h3>
-        </div>
-        <p class="ask">What separates videos that go viral from those that do not, and does it change by region?</p>
-        <dl>
-          <div><dt>Built</dt><dd>An end-to-end pipeline with scheduled data fetching and a stacking ensemble that predicts whether a video goes viral.</dd></div>
-          <div><dt>Outcome</dt><dd>A cross-region comparison showing which signals carry the prediction.</dd></div>
-        </dl>
-        <ol class="flow" aria-label="Stages"><li>Scheduled data fetching</li><li>Features</li><li>Stacking ensemble</li><li>Virality prediction</li></ol>
-        <a class="code" href="https://github.com/varshitht87/youtube_video_prediction" aria-label="YouTube virality code on GitHub">Code on GitHub</a>
-        <div class="exif">
-          <div><span class="ek">STACK</span><span class="ev">Python</span></div>
-          <div><span class="ek">METHOD</span><span class="ev">Stacking ensemble, feature engineering</span></div>
-          <div><span class="ek">DOMAIN</span><span class="ev">Video, multi-region</span></div>
-        </div>
-        <div class="tools"><button class="act" type="button" data-act>Send a video through</button><span class="sim">Illustration, not project results.</span></div>
-    </article>
-    </div>
-  </section>
-  <section class="scene sc-tram">
-    <canvas class="bg" aria-hidden="true"></canvas>
-    <div class="in scene-in">
-<article class="frame panel">
-        <div>
-          <span class="k">Reinforcement learning</span>
-          <h3>Tram dispatch optimisation</h3>
-        </div>
-        <p class="ask">Can an agent learn to dispatch trams better than a fixed schedule?</p>
-        <dl>
-          <div><dt>Built</dt><dd>A custom environment for a five-station tram network, with a fixed-time baseline compared against Q-learning, Monte Carlo, DDPG and TD3 controllers.</dd></div>
-          <div><dt>Outcome</dt><dd>Practice turning an operations problem into states, actions and rewards, and comparing methods on equal terms.</dd></div>
-        </dl>
-        <ol class="flow" aria-label="Stages"><li>Custom environment</li><li>Five controllers</li><li>Compare methods</li></ol>
-        <a class="code" href="https://github.com/varshitht87/tram_simulation" aria-label="Tram dispatch code on GitHub">Code on GitHub</a>
-        <div class="exif">
-          <div><span class="ek">STACK</span><span class="ev">Python, Gymnasium</span></div>
-          <div><span class="ek">METHOD</span><span class="ev">Q-learning, Monte Carlo, DDPG, TD3</span></div>
-          <div><span class="ek">DOMAIN</span><span class="ev">Operations</span></div>
-        </div>
-        <div class="tools"><button class="act" type="button" data-act>Add a rush</button><span class="sim">Illustration, not project results.</span></div>
-    </article>
     </div>
   </section>
   <section class="scene sc-also">
@@ -763,7 +726,7 @@ footer { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
   /* captions */
   var idx = 0, charIdx = 0, timer = 0, text = '';
   function clearTimer() { clearTimeout(timer); timer = 0; }
-  function showLine(i) { idx = i; text = LINES[i]; charIdx = 0; capEl.textContent = ''; window.avatarTalking = true; typeTick(); }
+  function showLine(i) { idx = i; text = LINES[i]; charIdx = 0; capEl.textContent = ''; typeTick(); }
   function typeTick() {
     charIdx++;
     capEl.textContent = text.slice(0, charIdx);
@@ -771,13 +734,13 @@ footer { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
       var ch = text.charAt(charIdx - 1);
       timer = setTimeout(typeTick, 36 + (ch === ',' || ch === '.' ? 170 : 0));
     } else {
-      window.avatarTalking = false;
+      
       timer = setTimeout(next, 1400 + text.length * 16);
     }
   }
   function next() { if (idx + 1 < LINES.length) showLine(idx + 1); else finish(false); }
   function finish(jump) {
-    clearTimer(); window.avatarTalking = false;
+    clearTimer(); 
     if (jump) capEl.textContent = LINES[LINES.length - 1];
     skipBtn.hidden = true; replayBtn.hidden = false;
   }
@@ -788,6 +751,23 @@ footer { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
   else { setTimeout(start, 1100); }
 })();
 </script>
+
+<div class="theater" id="theater" role="dialog" aria-modal="true" aria-labelledby="th-title" hidden>
+  <canvas class="bg" aria-hidden="true"></canvas>
+  <div class="lb t"></div><div class="lb b"></div>
+  <div class="th-nav nav"><button type="button" id="th-prev" aria-label="Previous scene">Previous</button><button type="button" id="th-next" aria-label="Next scene">Next</button><button type="button" id="th-pause" aria-pressed="false">Pause motion</button></div>
+  <button class="th-close" id="th-close" type="button">Close</button>
+  <div class="lower panel">
+    <span class="k" id="th-kind"></span>
+    <h2 id="th-title"></h2>
+    <p class="ask" id="th-ask"></p>
+    <dl><div><dt>Built</dt><dd id="th-built"></dd></div><div><dt>Outcome</dt><dd id="th-out"></dd></div></dl>
+    <ol class="flow" id="th-flow" aria-label="Stages"></ol>
+    <div class="exif" id="th-facts"></div>
+    <div class="tools"><button class="act" id="th-act" type="button" data-act></button><a id="th-code" href="#">Code on GitHub</a></div>
+    <p class="sim">Illustration, not project results.</p>
+  </div>
+</div>
 <script id="motion">
 (function () {
   var b = document.getElementById('pause'); window.__motion = { paused: false };
@@ -820,8 +800,10 @@ footer { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
 
   /* The part of a scene's canvas that is not covered by the text panel. */
   function region(S) {
-    if (S.w >= 900) return { x0: S.w * 0.53, x1: S.w * 0.97, y0: S.h * 0.1, y1: S.h * 0.9 };
-    return { x0: S.w * 0.05, x1: S.w * 0.95, y0: 36, y1: 262 };
+    var pt = S.pad || 0;
+    if (S.w >= 900) return { x0: S.w * 0.53, x1: S.w * 0.97, y0: Math.max(S.h * 0.1, pt ? pt + 16 : 0), y1: Math.min(S.h * 0.9, pt ? S.h - pt - 30 : S.h) };
+    var y0 = Math.max(36, pt ? pt + 12 : 0);
+    return { x0: S.w * 0.05, x1: S.w * 0.95, y0: y0, y1: y0 + 226 };
   }
 
   /* ---------- framework ---------- */
@@ -833,7 +815,7 @@ footer { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
     var sc = make(S), vis = false, raf = 0, last = 0, ready = false;
     function once() { if (!ready) return; ctx.clearRect(0, 0, S.w, S.h); sc.draw(S); }
     function size() {
-      var w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+      var w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; S.pad = parseFloat(host.dataset.pad) || 0;
       S.w = w; S.h = h; canvas.width = Math.round(w * DPR); canvas.height = Math.round(h * DPR); ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       if (sc.resize) sc.resize(S);
       var first = !ready; ready = true;
@@ -856,11 +838,15 @@ footer { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
     host.addEventListener('pointerleave', function () { S.over = false; });
     host.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') setTimeout(function () { S.over = false; }, 900); });
     host.addEventListener('pointerdown', function (e) {
-      if (e.target.closest && e.target.closest('a,button,.frame,.glass,.panel')) return;
+      if (e.target.closest && e.target.closest('a,button,.cell,.frame,.glass,.panel')) return;
       var r = canvas.getBoundingClientRect(); S.px = e.clientX - r.left; S.py = e.clientY - r.top; if (e.pointerType !== 'mouse') S.over = true; S.click = { x: S.px, y: S.py }; kick();
     });
     size(); kick();
     var t = setInterval(function () { if (ready) { clearInterval(t); } else size(); }, 400);
+    return {
+      swap: function (mk) { sc = mk(S); S.t = 0; S.click = null; S.over = false; size(); if (sc.resize && S.w) sc.resize(S); if (reduce) { for (var i = 0; i < 120; i++) { S.t += 0.033; if (sc.step) sc.step(S, 0.033); } } once(); kick(); },
+      size: size
+    };
   }
 
   /* ================= Steam: forecasting ================= */
@@ -1260,15 +1246,54 @@ footer { color: var(--muted); font-size: 0.875rem; padding-top: 8px; }
   }
 
   /* ---------- wire up ---------- */
-  document.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () { var h = b.closest('.mini') || b.closest('.scene'); if (h) h.dispatchEvent(new Event('sceneact')); }); });
+  document.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () { var h = b.closest('.mini') || b.closest('.theater') || b.closest('.scene'); if (h) h.dispatchEvent(new Event('sceneact')); }); });
   var map = [['.sc-steam', steam], ['.sc-fin', fin], ['.sc-yt', yt], ['.sc-tram', tram], ['.sc-creative', creative], ['.sc-skills', skills], ['.sc-contact', contact]];
   map.forEach(function (m) { var h = document.querySelector(m[0]); if (h) mount(h, h.querySelector('canvas.bg'), m[1]); });
+  /* contact sheet frames and the full-screen scene */
+  var P4 = [
+    { make: steam, kind: 'Forecasting and data pipeline', title: 'Steam player-count forecasting', ask: 'Can player counts for Steam games be forecast reliably, and which model does it best?', built: 'An end-to-end pipeline, from automated data collection to a custom TCN-Attention hybrid model benchmarked against standard baselines.', out: 'The hybrid outperformed every baseline it was compared against.', code: 'https://github.com/varshitht87/Steam-Player-Count-Forecasting-using-Deep-Learning', flow: ['Collect, automated', 'Store, VM-hosted database', 'Preprocess', 'Model', 'Compare to baselines'], facts: [['STACK', 'Python, SQL, Pandas'], ['METHOD', 'TCN-Attention hybrid'], ['DOMAIN', 'Forecasting']], act: 'Move the forecast start' },
+    { make: fin, kind: 'Text mining and application', title: 'FinQuery, financial news topics', ask: 'What is the financial news talking about right now, and can headlines be grouped into topics automatically?', built: 'A Streamlit app that pulls live financial news headlines and clusters them into topics using TF-IDF and LDA.', out: 'A working tool that turns a stream of headlines into readable topic groups.', code: 'https://github.com/varshitht87/FinQuery', flow: ['Live headlines', 'TF-IDF and LDA', 'Topics in Streamlit'], facts: [['STACK', 'Python, Streamlit'], ['METHOD', 'TF-IDF, LDA topic modelling'], ['DOMAIN', 'Financial news']], act: 'Group or shuffle headlines' },
+    { make: yt, kind: 'Prediction and ensembles', title: 'YouTube virality across regions', ask: 'What separates videos that go viral from those that do not, and does it change by region?', built: 'An end-to-end pipeline with scheduled data fetching and a stacking ensemble that predicts whether a video goes viral.', out: 'A cross-region comparison showing which signals carry the prediction.', code: 'https://github.com/varshitht87/youtube_video_prediction', flow: ['Scheduled data fetching', 'Features', 'Stacking ensemble', 'Virality prediction'], facts: [['STACK', 'Python'], ['METHOD', 'Stacking ensemble, feature engineering'], ['DOMAIN', 'Video, multi-region']], act: 'Send a video through' },
+    { make: tram, kind: 'Reinforcement learning', title: 'Tram dispatch optimisation', ask: 'Can an agent learn to dispatch trams better than a fixed schedule?', built: 'A custom environment for a five-station tram network, with a fixed-time baseline compared against Q-learning, Monte Carlo, DDPG and TD3 controllers.', out: 'Practice turning an operations problem into states, actions and rewards, and comparing methods on equal terms.', code: 'https://github.com/varshitht87/tram_simulation', flow: ['Custom environment', 'Five controllers', 'Compare methods'], facts: [['STACK', 'Python, Gymnasium'], ['METHOD', 'Q-learning, Monte Carlo, DDPG, TD3'], ['DOMAIN', 'Operations']], act: 'Add a rush' }
+  ];
+  var cells = document.querySelectorAll('.cell');
+  cells.forEach(function (cell, i) { var shot = cell.querySelector('.shot'); mount(shot, shot.querySelector('canvas'), P4[i].make); });
+  var th = document.getElementById('theater');
+  if (th) {
+    var ctl = mount(th, th.querySelector('canvas.bg'), steam), cur = 0, opener = null, $ = function (id) { return document.getElementById(id); };
+    var vars = function (r) { th.style.setProperty('--ct', r.top + 'px'); th.style.setProperty('--cl', r.left + 'px'); th.style.setProperty('--cr', (innerWidth - r.right) + 'px'); th.style.setProperty('--cb', (innerHeight - r.bottom) + 'px'); };
+    var fillTh = function (i) {
+      var p = P4[i]; cur = i; $('th-kind').textContent = p.kind; $('th-title').textContent = p.title; $('th-ask').textContent = p.ask; $('th-built').textContent = p.built; $('th-out').textContent = p.out;
+      $('th-flow').innerHTML = p.flow.map(function (f) { return '<li>' + f + '</li>'; }).join(''); $('th-facts').innerHTML = p.facts.map(function (f) { return '<div><span class="ek">' + f[0] + '</span><span class="ev">' + f[1] + '</span></div>'; }).join('');
+      $('th-act').textContent = p.act; $('th-code').href = p.code; $('th-code').setAttribute('aria-label', p.title + ' code on GitHub'); ctl.swap(p.make);
+    };
+    var openTh = function (i, from) {
+      opener = from; th.dataset.pad = Math.round(Math.min(72, Math.max(34, innerHeight * 0.08))); th.hidden = false; document.body.style.overflow = 'hidden';
+      vars(from.querySelector('.shot').getBoundingClientRect()); fillTh(i); void th.offsetWidth; th.classList.add('open');
+      setTimeout(function () { $('th-close').focus(); }, reduce ? 0 : 60);
+    };
+    var closeTh = function () {
+      th.classList.remove('open'); document.body.style.overflow = '';
+      if (opener) vars(opener.querySelector('.shot').getBoundingClientRect());
+      setTimeout(function () { th.hidden = true; if (opener) opener.focus(); }, reduce ? 0 : 430);
+    };
+    cells.forEach(function (cell, i) { cell.addEventListener('click', function () { openTh(i, cell); }); });
+    $('th-close').addEventListener('click', closeTh);
+    $('th-prev').addEventListener('click', function () { fillTh((cur + P4.length - 1) % P4.length); });
+    $('th-next').addEventListener('click', function () { fillTh((cur + 1) % P4.length); });
+    $('th-pause').addEventListener('click', function () { var b = document.getElementById('pause'); if (b) b.click(); $('th-pause').setAttribute('aria-pressed', window.__motion && window.__motion.paused ? 'true' : 'false'); });
+    document.addEventListener('keydown', function (e) {
+      if (th.hidden) return;
+      if (e.key === 'Escape') closeTh(); else if (e.key === 'ArrowRight') $('th-next').click(); else if (e.key === 'ArrowLeft') $('th-prev').click();
+      else if (e.key === 'Tab') { var f = [].slice.call(th.querySelectorAll('button,a[href]')), a = document.activeElement; if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
+    });
+  }
   [['mini-graph', graph], ['mini-vae', vae], ['mini-cnn', cnn], ['mini-quake', quake]].forEach(function (m) { var h = document.querySelector('.' + m[0]); if (h) mount(h, h.querySelector('canvas'), m[1]); });
 })();
 </script>
 <script type="module">
 /* Cinematic hero: procedural sky with drifting clouds, rolling green hills with swaying grass,
-   pines, pollen, and a stylised 3D character built from the reference photo. All generated in code. */
+   pines and pollen. All generated in code. */
 const hero = document.getElementById('top');
 const cv = document.getElementById('world');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1537,90 +1562,6 @@ try {
     const pts = new THREE.Points(g, m); pts.frustumCulled = false; scene.add(pts);
   }
 
-  /* ---------- character (built from the reference photo) ---------- */
-  const person = new THREE.Group();
-  const body = new THREE.Group(); person.add(body);
-  const rig = { eyes: [], pupils: [], mouth: null, head: null, armL: null, armR: null, forearmL: null };
-  {
-    const M = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r == null ? 0.7 : r, metalness: 0 });
-    const add = (parent, geo, m, x, y, z, sx, sy, sz) => { const me = new THREE.Mesh(geo, m); me.position.set(x || 0, y || 0, z || 0); if (sx) me.scale.set(sx, sy, sz); parent.add(me); return me; };
-    const stripes = (rep) => {
-      const c = document.createElement('canvas'); c.width = c.height = 256;
-      const x = c.getContext('2d'); x.fillStyle = '#f2f7fc'; x.fillRect(0, 0, 256, 256);
-      x.fillStyle = '#5aa6e6'; for (let i = 0; i < 256; i += 16) x.fillRect(i + 3, 0, 7, 256);
-      const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, 1); t.anisotropy = 4; return t;
-    };
-    const shirt = new THREE.MeshStandardMaterial({ map: stripes(4), roughness: 0.85 });
-    const sleeve = new THREE.MeshStandardMaterial({ map: stripes(2), roughness: 0.85 });
-    const skin = M('#b07650', 0.6), hair = M('#16161c', 0.85), beardM = M('#2b1d17', 0.9), trouser = M('#efe7d4', 0.9), shoe = M('#f4f4f1', 0.55), sole = M('#d9d6cc', 0.7);
-    const white = M('#ffffff', 0.35), frameM = M('#101014', 0.3), watch = M('#1b1f2e', 0.4), collarM = M('#eaf3fb', 0.85);
-
-    const sh = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 62); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })(), transparent: true, depthWrite: false }));
-    sh.rotation.x = -Math.PI / 2; sh.position.y = 0.02; sh.scale.set(1.5, 1.1, 1); person.add(sh);
-
-    [-1, 1].forEach(s => {
-      add(body, new THREE.CapsuleGeometry(0.2, 0.78, 6, 16), trouser, s * 0.27, 0.86, 0);
-      add(body, new THREE.CylinderGeometry(0.19, 0.2, 0.08, 14), trouser, s * 0.27, 0.34, 0);
-      add(body, new THREE.SphereGeometry(0.27, 20, 14), shoe, s * 0.27, 0.2, 0.12, 1, 0.6, 1.6);
-      add(body, new THREE.SphereGeometry(0.27, 20, 14), sole, s * 0.27, 0.08, 0.12, 1.03, 0.16, 1.66);
-    });
-    const torso = add(body, new THREE.CapsuleGeometry(0.5, 0.58, 8, 20), shirt, 0, 2.06, 0, 1.0, 1, 0.68);
-    add(body, new THREE.CapsuleGeometry(0.4, 0.08, 6, 16), trouser, 0, 1.3, 0, 1.2, 1, 0.78);
-    add(body, new THREE.CylinderGeometry(0.17, 0.2, 0.3, 16), skin, 0, 2.92, 0);
-    const vs = new THREE.Shape(); vs.moveTo(-0.2, 0); vs.lineTo(0.2, 0); vs.lineTo(0, -0.5); vs.lineTo(-0.2, 0);
-    const vee = new THREE.Mesh(new THREE.ShapeGeometry(vs), skin); vee.position.set(0, 2.84, 0.345); body.add(vee);
-    [-1, 1].forEach(s => { const col = add(body, new THREE.BoxGeometry(0.22, 0.34, 0.05), collarM, s * 0.21, 2.8, 0.335); col.rotation.z = s * 0.55; });
-    [2.3, 2.02, 1.74, 1.46].forEach(y => add(body, new THREE.SphereGeometry(0.018, 8, 8), white, 0, y, 0.352));
-    add(body, new THREE.BoxGeometry(0.3, 0.32, 0.03), shirt, 0.27, 2.3, 0.345);
-
-    function arm(s, pivotZ, elbowZ, elbowX) {
-      const pivot = new THREE.Group(); pivot.position.set(s * 0.6, 2.66, 0); body.add(pivot);
-      add(pivot, new THREE.SphereGeometry(0.17, 16, 12), sleeve, 0, 0, 0);
-      add(pivot, new THREE.CapsuleGeometry(0.15, 0.42, 6, 12), sleeve, 0, -0.3, 0);
-      const elbow = new THREE.Group(); elbow.position.set(0, -0.6, 0); pivot.add(elbow);
-      add(elbow, new THREE.SphereGeometry(0.148, 14, 10), sleeve, 0, 0, 0);
-      add(elbow, new THREE.CylinderGeometry(0.152, 0.152, 0.13, 14), sleeve, 0, -0.14, 0);
-      add(elbow, new THREE.CapsuleGeometry(0.105, 0.5, 6, 12), skin, 0, -0.5, 0);
-      add(elbow, new THREE.SphereGeometry(0.115, 14, 10), skin, 0, -0.9, 0, 1, 1.1, 0.8);
-      pivot.rotation.z = pivotZ; elbow.rotation.z = elbowZ; elbow.rotation.x = elbowX;
-      return { pivot, elbow };
-    }
-    rig.armR = arm(-1, -0.1, 0.12, -0.05);
-    const wt = add(rig.armR.elbow, new THREE.TorusGeometry(0.108, 0.035, 8, 20), watch, 0, -0.78, 0); wt.rotation.x = Math.PI / 2;
-    rig.armL = arm(1, 0.14, -0.62, -0.55);
-
-    const head = new THREE.Group(); head.position.set(0, 3.52, 0); body.add(head); rig.head = head;
-    add(head, new THREE.SphereGeometry(0.62, 40, 28), skin, 0, 0, 0, 0.98, 1.1, 1.0);
-    [-1, 1].forEach(s => add(head, new THREE.SphereGeometry(0.1, 12, 10), skin, s * 0.6, -0.02, 0, 0.6, 1, 0.8));
-    add(head, new THREE.SphereGeometry(0.085, 14, 12), skin, 0, -0.08, 0.61, 1.1, 0.9, 1);
-    [-1, 1].forEach(s => {
-      const eye = new THREE.Group(); eye.position.set(s * 0.23, 0.09, 0.575); head.add(eye);
-      add(eye, new THREE.SphereGeometry(0.11, 18, 14), white, 0, 0, 0, 1, 1.0, 0.5);
-      const p = add(eye, new THREE.SphereGeometry(0.075, 16, 12), M('#1c110b', 0.3), 0, 0, 0.04, 1, 1, 0.6);
-      add(p, new THREE.SphereGeometry(0.02, 8, 8), white, 0.03, 0.035, 0.05);
-      rig.eyes.push(eye); rig.pupils.push(p);
-      const brow = add(head, new THREE.BoxGeometry(0.27, 0.06, 0.05), hair, s * 0.23, 0.31, 0.58); brow.rotation.z = s * -0.08;
-    });
-    const cap = add(head, new THREE.SphereGeometry(0.66, 36, 20, 0, Math.PI * 2, 0, Math.PI * 0.38), hair, 0, 0.03, -0.02, 1, 1.12, 1.02); cap.rotation.x = -0.2;
-    const quiff = add(head, new THREE.SphereGeometry(0.34, 18, 14), hair, 0.02, 0.76, 0.14, 1.4, 0.8, 1.15); quiff.rotation.z = -0.12;
-    [[-0.3, 0.8, 0.28, 0.17], [-0.1, 0.88, 0.32, 0.18], [0.12, 0.9, 0.34, 0.18], [0.32, 0.84, 0.26, 0.16], [0.46, 0.7, 0.14, 0.14], [-0.44, 0.7, 0.14, 0.14], [0.0, 0.96, 0.1, 0.2]].forEach(q => add(head, new THREE.SphereGeometry(q[3], 12, 10), hair, q[0], q[1], q[2], 1, 0.85, 1));
-    add(head, new THREE.SphereGeometry(0.2, 12, 10), hair, -0.3, 0.66, 0.08, 1, 0.9, 1);
-    add(head, new THREE.SphereGeometry(0.17, 12, 10), hair, 0.34, 0.64, 0.03, 1, 0.9, 1);
-    [-1, 1].forEach(s => add(head, new THREE.BoxGeometry(0.08, 0.3, 0.14), hair, s * 0.57, 0.1, 0.02));
-    add(head, new THREE.SphereGeometry(0.635, 36, 20, 0, Math.PI * 2, Math.PI * 0.6, Math.PI * 0.4), beardM, 0, 0, 0, 0.98, 1.1, 1.0);
-    add(head, new THREE.SphereGeometry(0.2, 14, 10), beardM, 0, -0.5, 0.45, 1.4, 0.6, 1);
-    [-1, 1].forEach(s => { const mu = add(head, new THREE.CapsuleGeometry(0.035, 0.16, 4, 8), beardM, s * 0.1, -0.1, 0.61); mu.rotation.z = Math.PI / 2 + s * 0.25; });
-    const mouth = new THREE.Group(); mouth.position.set(0, -0.22, 0.625); head.add(mouth); rig.mouth = mouth;
-    add(mouth, new THREE.CircleGeometry(0.17, 28, Math.PI, Math.PI), M('#3a1018', 0.5), 0, 0, 0);
-    add(mouth, new THREE.CircleGeometry(0.15, 28, Math.PI, Math.PI), white, 0, -0.008, 0.003, 1, 0.5, 1);
-    [-1, 1].forEach(s => {
-      add(head, new THREE.TorusGeometry(0.17, 0.034, 10, 32), frameM, s * 0.235, 0.09, 0.6, 1.2, 0.92, 1);
-      add(head, new THREE.BoxGeometry(0.03, 0.035, 0.5), frameM, s * 0.45, 0.12, 0.34);
-    });
-    add(head, new THREE.BoxGeometry(0.1, 0.03, 0.03), frameM, 0, 0.11, 0.62);
-  }
-  person.scale.setScalar(0.43);
-  scene.add(person);
 
   /* ---------- interaction ---------- */
   let px = 0, py = 0, tpx = 0, tpy = 0, pointerIn = false;
@@ -1696,20 +1637,6 @@ try {
     if (pointerIn) { ndc.set(tpx, tpy); ray.setFromCamera(ndc, camera); if (ray.ray.intersectPlane(plane, hit)) { ptrWorld.lerp(hit, 0.25); grassU.uPointer.value.copy(ptrWorld); } }
     pollenU.uTime.value = t;
 
-    // character: gaze, breathing, talking, blinking
-    const talk = window.avatarTalking ? 1 : 0;
-    person.rotation.y += ((px * 0.45) - person.rotation.y) * k * 0.6;
-    rig.head.rotation.y = px * 0.35 + Math.sin(t * 0.4) * 0.05;
-    rig.head.rotation.x = -py * 0.2 + (talk ? Math.sin(t * 2.6) * 0.03 : 0);
-    rig.head.rotation.z = Math.sin(t * 0.5) * 0.02;
-    const br = reduce ? 0 : Math.sin(t * 1.6) * 0.008; body.scale.y = 1 + br; body.rotation.z = reduce ? 0 : Math.sin(t * 0.6) * 0.012;
-    rig.pupils.forEach(p => p.position.set(px * 0.03, py * 0.025, 0.04));
-    const mo = talk ? Math.max(0, Math.sin(t * 13 + Math.sin(t * 3.1) * 2)) * (0.55 + 0.45 * Math.sin(t * 5.7)) : 0;
-    rig.mouth.scale.y += ((0.6 + mo * 0.8) - rig.mouth.scale.y) * 0.5;
-    if (!reduce && t > blinkAt) { blinkUntil = t + 0.13; blinkAt = t + 2.2 + Math.random() * 3.2; }
-    rig.eyes.forEach(ey => { ey.scale.y = t < blinkUntil ? 0.1 : 1; });
-    rig.armR.pivot.rotation.z = -0.1 + (reduce ? 0 : Math.sin(t * 0.9) * 0.015);
-
     renderer.render(scene, camera);
   }
   function frame() {
@@ -1731,7 +1658,5 @@ try {
 } catch (err) { console.warn('World failed', err); fail(); }
 }
 </script>
-
-
 </body>
 </html>
