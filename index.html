@@ -209,6 +209,34 @@ main { position: relative; z-index: 1; display: block; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px; }
 .facts li { padding: 6px 12px; font-size: 0.8125rem; font-weight: 500; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); }
 @media (max-width: 560px) { .app-thumbs { grid-template-columns: minmax(0, 1fr); } }
+
+/* build: pointer-reactive name, section numbers, full-bleed band, card corners */
+.react .l { display: inline-block; transition: color 120ms ease, transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }
+.react .w { display: inline-block; white-space: nowrap; }
+.st[data-n] { position: relative; }
+.st[data-n]::before { content: attr(data-n); position: absolute; z-index: 0; top: 56px; left: max(16px, calc((100% - 1080px) / 2)); font-size: clamp(4.5rem, 15vw, 8.5rem); font-weight: 700; letter-spacing: -0.06em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(245, 245, 245, 0.2); pointer-events: none; }
+.st > .in { position: relative; z-index: 1; }
+@media (max-width: 899px) { .st[data-n]::before { top: 64px; } }
+.band-sec { padding-left: 0; padding-right: 0; }
+.band { position: relative; width: 100%; overflow: hidden; background: #0a0a0a; border-block: 1px solid var(--line); }
+.band canvas { display: block; width: 100%; aspect-ratio: 21 / 9; min-height: 480px; }
+.band::before { content: "04"; position: absolute; z-index: 2; right: max(16px, calc((100% - 1080px) / 2)); top: 18px; font-size: clamp(4.5rem, 15vw, 8.5rem); font-weight: 700; letter-spacing: -0.06em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(245, 245, 245, 0.35); pointer-events: none; }
+.band::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 60%; background: linear-gradient(rgba(10, 10, 10, 0.78), rgba(10, 10, 10, 0)); pointer-events: none; z-index: 1; }
+.band-t { position: absolute; z-index: 3; top: 28px; left: max(16px, calc((100% - 1080px) / 2)); right: 16px; display: flex; flex-direction: column; gap: 10px; max-width: 520px; }
+.band-t p { color: #dcdcdc; }
+.band .seg { position: absolute; z-index: 3; left: 50%; bottom: 16px; transform: translateX(-50%); width: min(420px, calc(100% - 32px)); flex-wrap: nowrap; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.band .seg button { flex: 1 1 0; }
+.band-notes { padding-top: 32px; }
+.band-notes .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0 32px; }
+.band-notes .note { border-bottom: 1px solid var(--line); }
+.band-sec .cap { font-size: 0.875rem; color: var(--muted); max-width: 60ch; }
+.cell .shot::before, .cell .shot::after, .mini::before, .mini::after { content: ""; position: absolute; z-index: 3; background: var(--red); pointer-events: none; transition: transform 380ms cubic-bezier(0.23, 1, 0.32, 1); }
+.cell .shot::before, .mini::before { left: 12px; top: 12px; width: 44px; height: 2px; transform-origin: left; transform: scaleX(0.4); }
+.cell .shot::after, .mini::after { left: 12px; top: 12px; width: 2px; height: 44px; transform-origin: top; transform: scaleY(0.4); }
+.mini { position: relative; }
+@media (hover: hover) and (pointer: fine) { .cell:hover .shot::before, .mini:hover::before { transform: scaleX(1.5); } .cell:hover .shot::after, .mini:hover::after { transform: scaleY(1.5); } }
+.cell:focus-visible .shot::before { transform: scaleX(1.5); } .cell:focus-visible .shot::after { transform: scaleY(1.5); }
+@media (prefers-reduced-motion: reduce) { .react .l, .cell .shot::before, .cell .shot::after, .mini::before, .mini::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -228,7 +256,7 @@ main { position: relative; z-index: 1; display: block; }
 <main id="main" tabindex="-1">
   <section class="st hero" id="top" aria-labelledby="name">
     <div class="in">
-      <h1 id="name">Sai Krishna Varshith</h1>
+      <h1 id="name" class="react"><span class="sr">Sai Krishna Varshith</span><span aria-hidden="true"><span class="w"><span class="l">S</span><span class="l">a</span><span class="l">i</span></span> <span class="w"><span class="l">K</span><span class="l">r</span><span class="l">i</span><span class="l">s</span><span class="l">h</span><span class="l">n</span><span class="l">a</span></span> <span class="w"><span class="l">V</span><span class="l">a</span><span class="l">r</span><span class="l">s</span><span class="l">h</span><span class="l">i</span><span class="l">t</span><span class="l">h</span></span></span></h1>
       <p class="lede">I build AI and data projects, and I make them clear and visual. I also shoot photo and video.</p>
       <div class="cta">
         <a class="btn" href="#contact">Get in touch</a>
@@ -237,7 +265,7 @@ main { position: relative; z-index: 1; display: block; }
     </div>
   </section>
 
-  <section class="st" id="work" aria-labelledby="work-h">
+  <section class="st" data-n="01" id="work" aria-labelledby="work-h">
     <div class="in">
       <div class="sec-head">
         <span class="rule" aria-hidden="true"></span>
@@ -254,7 +282,7 @@ main { position: relative; z-index: 1; display: block; }
     </div>
   </section>
 
-    <section class="st" id="app" aria-labelledby="app-h">
+    <section class="st" data-n="02" id="app" aria-labelledby="app-h">
     <div class="in">
       <div class="sec-head">
         <span class="rule" aria-hidden="true"></span>
@@ -289,7 +317,7 @@ main { position: relative; z-index: 1; display: block; }
     </div>
   </section>
 
-  <section class="st" id="also" aria-labelledby="also-h">
+  <section class="st" data-n="03" id="also" aria-labelledby="also-h">
     <div class="in">
       <h2 class="h2" id="also-h">Also built</h2>
       <div class="also">
@@ -302,37 +330,33 @@ main { position: relative; z-index: 1; display: block; }
     </div>
   </section>
 
-  <section class="st" id="creative" aria-labelledby="creative-h">
-    <div class="in">
-      <div class="panel">
-        <div class="sec-head">
-          <span class="rule" aria-hidden="true"></span>
-          <h2 id="creative-h">The same eye, behind a camera</h2>
-          <p>Outside the lab I shoot, film and organise. It shapes how I frame a chart and how I tell a result.</p>
-        </div>
-        <div class="studio" style="margin-top:32px">
-          <figure class="study">
-            <canvas id="study" role="img" aria-label="Generated landscape of layered mountain ridges under a sun, shown in the selected light"></canvas>
-            <div class="seg" role="group" aria-label="Time of day">
-              <button type="button" data-pal="dawn" aria-pressed="false">Dawn</button>
-              <button type="button" data-pal="day" aria-pressed="false">Day</button>
-              <button type="button" data-pal="dusk" aria-pressed="true">Dusk</button>
-              <button type="button" data-pal="night" aria-pressed="false">Night</button>
-            </div>
-            <figcaption>Light study. One landscape drawn in code, shown at four times of day. It is generated, not a photograph.</figcaption>
-          </figure>
-          <div class="notes">
-            <div class="note"><h3>Photography</h3><p>Landscape and travel, shot on a DSLR and an iPhone. I was a member of the Photography Club at VIT Chennai. <a href="https://www.instagram.com/varshith.77/">See more photos on Instagram</a>.</p></div>
-            <div class="note"><h3>Video</h3><p>Videography and photography for content creators, from planning shots to filming on DSLR and iPhone.</p></div>
-            <div class="note"><h3>Events</h3><p>Core member of CULture IT Club at VIT Chennai. I planned and managed events on the cultures and diversity across India, and filmed college events for the Photography Club.</p></div>
-          </div>
-        </div>
-        <p class="bridge" style="margin-top:36px">Framing, composition and editing are the habits I use when I turn a model result into one clear chart.</p>
+  <section class="st band-sec" id="creative" aria-labelledby="creative-h">
+    <figure class="band" style="margin:0">
+      <canvas id="study" role="img" aria-label="Generated landscape of layered mountain ridges under a sun, shown in the selected light"></canvas>
+      <div class="band-t">
+        <span class="rule" aria-hidden="true"></span>
+        <h2 class="h2" id="creative-h">The same eye, behind a camera</h2>
+        <p>Outside the lab I shoot, film and organise. It shapes how I frame a chart and how I tell a result.</p>
       </div>
+      <div class="seg" role="group" aria-label="Time of day">
+        <button type="button" data-pal="dawn" aria-pressed="false">Dawn</button>
+        <button type="button" data-pal="day" aria-pressed="false">Day</button>
+        <button type="button" data-pal="dusk" aria-pressed="true">Dusk</button>
+        <button type="button" data-pal="night" aria-pressed="false">Night</button>
+      </div>
+    </figure>
+    <div class="in band-notes">
+      <p class="cap">Light study. One landscape drawn in code, shown at four times of day. It is generated, not a photograph.</p>
+      <div class="notes">
+        <div class="note"><h3>Photography</h3><p>Landscape and travel, shot on a DSLR and an iPhone. I was a member of the Photography Club at VIT Chennai. <a href="https://www.instagram.com/varshith.77/">See more photos on Instagram</a>.</p></div>
+        <div class="note"><h3>Video</h3><p>Videography and photography for content creators, from planning shots to filming on DSLR and iPhone.</p></div>
+        <div class="note"><h3>Events</h3><p>Core member of CULture IT Club at VIT Chennai. I planned and managed events on the cultures and diversity across India, and filmed college events for the Photography Club.</p></div>
+      </div>
+      <p class="bridge">Framing, composition and editing are the habits I use when I turn a model result into one clear chart.</p>
     </div>
   </section>
 
-  <section class="st" id="skills" aria-labelledby="skills-h">
+  <section class="st" data-n="05" id="skills" aria-labelledby="skills-h">
     <div class="in">
       <div class="panel two">
         <div>
@@ -357,7 +381,7 @@ main { position: relative; z-index: 1; display: block; }
     </div>
   </section>
 
-  <section class="st" id="contact" aria-labelledby="contact-h">
+  <section class="st" data-n="06" id="contact" aria-labelledby="contact-h">
     <div class="in">
       <div class="contact">
         <span class="rule" aria-hidden="true"></span>
@@ -375,6 +399,32 @@ main { position: relative; z-index: 1; display: block; }
 </main>
 <footer class="foot"><div class="in">Sai Krishna Varshith, Dublin, Ireland</div></footer>
 
+<script>
+(function () {
+  var h = document.getElementById('name'), hero = document.getElementById('top');
+  if (!h) return;
+  var ls = Array.prototype.slice.call(h.querySelectorAll('.l')), P = null, raf = 0;
+  var rmq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function lift() { return !rmq.matches && !(window.__motion && window.__motion.paused); }
+  function paint() {
+    raf = 0;
+    var hb = hero.getBoundingClientRect();
+    if (!P || hb.bottom < 0 || hb.top > window.innerHeight) { ls.forEach(function (s) { s.style.color = ''; s.style.transform = ''; }); return; }
+    var R = Math.max(120, Math.min(190, window.innerWidth * 0.14)), up = lift();
+    ls.forEach(function (s) {
+      var b = s.getBoundingClientRect(), d = Math.hypot(b.left + b.width / 2 - P.x, b.top + b.height / 2 - P.y), k = Math.max(0, 1 - d / R);
+      s.style.color = k > 0.04 ? 'rgb(255,' + Math.round(245 - 186 * k) + ',' + Math.round(245 - 197 * k) + ')' : '';
+      s.style.transform = up && k > 0.04 ? 'translateY(' + (-0.08 * b.height * k).toFixed(1) + 'px)' : '';
+    });
+  }
+  function go() { if (!raf) raf = requestAnimationFrame(paint); }
+  window.addEventListener('pointermove', function (e) { P = { x: e.clientX, y: e.clientY }; go(); });
+  window.addEventListener('pointerdown', function (e) { P = { x: e.clientX, y: e.clientY }; go(); });
+  window.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') { P = null; go(); } });
+  document.documentElement.addEventListener('pointerleave', function () { P = null; go(); });
+  window.addEventListener('scroll', function () { if (P) go(); }, { passive: true });
+})();
+</script>
 <script>
 (function () {
   var cv = document.getElementById('net'), ctx = cv.getContext('2d');
