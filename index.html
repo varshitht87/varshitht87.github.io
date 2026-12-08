@@ -324,7 +324,7 @@ main { position: relative; z-index: 1; display: block; }
       <div class="mini mini-graph"><canvas aria-hidden="true"></canvas><div class="mt"><span class="k">Graph analysis</span><h3>Twitter network on Neo4j</h3><p>Graph embeddings and similarity with FastRP, KNN and GraphSAGE.</p></div></div>
       <div class="mini mini-vae"><canvas aria-hidden="true"></canvas><div class="mt"><span class="k">Recommender systems</span><h3>Mult-VAE on MyAnimeList</h3><p>A variational autoencoder recommender trained on anime ratings.</p></div></div>
       <div class="mini mini-cnn"><canvas aria-hidden="true"></canvas><div class="mt"><span class="k">Computer vision</span><h3><a href="https://github.com/varshitht87/Tesla-Model-prediction">Tesla model classification</a></h3><p>Transfer learning across four pre-trained CNN backbones to tell Tesla models apart.</p></div></div>
-      <div class="mini mini-quake"><canvas aria-hidden="true"></canvas><div class="mt"><span class="k">Dissertation, in progress</span><h3>Driver drowsiness detection</h3><p>CNN facial analysis compared with optical flow on the NTHU-DDD dataset.</p><button class="act" type="button" data-act>Close the eyes</button></div></div>
+      <div class="mini mini-drowsy"><canvas aria-hidden="true"></canvas><div class="mt"><span class="k">Dissertation, in progress</span><h3>Driver drowsiness detection</h3><p>Comparing CNN facial analysis with optical flow on the NTHU-DDD driving dataset.</p><button class="act" type="button" data-act>Trigger a slow blink</button></div></div>
       </div>
       <p class="sim">These four panels are small illustrations drawn for this page, not results.</p>
     </div>
@@ -1191,30 +1191,34 @@ main { position: relative; z-index: 1; display: block; }
       }
     };
   }
-  function drowse() {
-    var T = 0, open = 1, shut = 0, trace = [], N = 120, i;
-    for (i = 0; i < N; i++) trace.push(1);
+  function drowsy() {
+    var buf = [], N = 180, lid = 0, slow = 0, next = 1.2, R = rng(97);
+    for (var i = 0; i < N; i++) buf.push(1);
     return {
       step: function (S, dt) {
-        T += dt; if (S.click) shut = 1.8; shut = Math.max(0, shut - dt);
-        var ph = T % 3.4, blink = ph < 0.22 ? Math.sin(ph / 0.22 * Math.PI) : 0;
-        var target = shut > 0 ? 0.1 : 1 - blink * 0.95;
-        open += (target - open) * Math.min(1, dt * 12);
-        var n = Math.max(1, Math.round(dt * 40)); for (i = 0; i < n; i++) { trace.push(open); trace.shift(); }
+        if (S.click) slow = 2.4;
+        next -= dt;
+        var target = 0;
+        if (slow > 0) { slow -= dt; target = slow > 0.5 ? 0.92 : 0; }
+        else if (next < 0) { target = 1; if (next < -0.14) next = 1.8 + R() * 2.6; }
+        lid += (target - lid) * Math.min(1, dt * (slow > 0 ? 2.6 : 24));
+        var n = Math.max(1, Math.round(dt * 50));
+        for (var k = 0; k < n; k++) { buf.push(1 - lid * 0.9 + (R() - 0.5) * 0.05); buf.shift(); }
       },
       draw: function (S) {
-        var c = S.ctx, cx = S.w * 0.27, cy = S.h * 0.5, hw = Math.min(S.w * 0.2, 58), hh = Math.min(S.h * 0.3, 34), warn = shut > 0;
-        var col = warn ? P.d : rgba(P.ink, 0.85), o = Math.max(0.04, open);
-        c.save(); c.beginPath(); c.moveTo(cx - hw, cy); c.quadraticCurveTo(cx, cy - 2 * hh * o, cx + hw, cy); c.quadraticCurveTo(cx, cy + 1.5 * hh * (0.3 + 0.7 * o), cx - hw, cy); c.closePath(); c.clip();
-        c.fillStyle = rgba(P.ink, 0.06); c.fillRect(cx - hw, cy - hh * 2, hw * 2, hh * 4);
-        c.fillStyle = warn ? rgba(P.d, 0.5) : rgba(P.c, 0.9); c.beginPath(); c.arc(cx, cy, hh * 0.78, 0, 6.2832); c.fill();
-        c.fillStyle = '#0a0a0a'; c.beginPath(); c.arc(cx, cy, hh * 0.34, 0, 6.2832); c.fill(); c.restore();
-        c.strokeStyle = col; c.lineWidth = 1.6; c.beginPath(); c.moveTo(cx - hw, cy); c.quadraticCurveTo(cx, cy - 2 * hh * o, cx + hw, cy); c.quadraticCurveTo(cx, cy + 1.5 * hh * (0.3 + 0.7 * o), cx - hw, cy); c.stroke();
-        var x0 = S.w * 0.56, x1 = S.w * 0.96, y0 = S.h * 0.2, y1 = S.h * 0.8;
-        c.strokeStyle = rgba(P.ink, 0.18); c.lineWidth = 1; c.setLineDash([3, 4]); var ty = y1 - (y1 - y0) * 0.35; c.beginPath(); c.moveTo(x0, ty); c.lineTo(x1, ty); c.stroke(); c.setLineDash([]);
-        c.beginPath(); trace.forEach(function (v, k) { var x = x0 + k / (N - 1) * (x1 - x0), y = y1 - (y1 - y0) * v; if (k) c.lineTo(x, y); else c.moveTo(x, y); });
-        c.strokeStyle = warn ? P.d : P.c; c.lineWidth = 1.6; c.stroke();
-        c.fillStyle = rgba(P.mu, 1); c.font = '10px ' + SANS; c.fillText('eye openness', x0, y0 - 6);
+        var c = S.ctx, cx = S.w * 0.5, cy = S.h * 0.38, ew = Math.min(S.w * 0.2, 64), eh = ew * 0.36, open = 1 - lid;
+        var up = cy - eh * 2 * open + eh * 1.5 * (1 - open), lo = cy + eh * 1.5, drowsyNow = slow > 0.5;
+        if (S.over) { var dx = clamp((S.px - cx) / S.w, -0.5, 0.5), dy = clamp((S.py - cy) / S.h, -0.5, 0.5); } else { dx = Math.sin(S.t * 0.7) * 0.15; dy = 0; }
+        c.save(); c.beginPath(); c.moveTo(cx - ew, cy); c.quadraticCurveTo(cx, up, cx + ew, cy); c.quadraticCurveTo(cx, lo, cx - ew, cy); c.closePath(); c.clip();
+        var ix = cx + dx * ew * 0.9, iy = cy + dy * eh;
+        c.fillStyle = rgba(P.c, 0.85); c.beginPath(); c.arc(ix, iy, eh * 0.95, 0, TAU); c.fill();
+        c.fillStyle = drowsyNow ? P.d : P.ink; c.beginPath(); c.arc(ix, iy, eh * 0.4, 0, TAU); c.fill();
+        c.restore();
+        c.strokeStyle = rgba(P.ink, 0.6); c.lineWidth = 1.6; c.beginPath(); c.moveTo(cx - ew, cy); c.quadraticCurveTo(cx, up, cx + ew, cy); c.quadraticCurveTo(cx, lo, cx - ew, cy); c.stroke();
+        var base = S.h * 0.92, amp = S.h * 0.2, thr = base - amp * 0.5;
+        c.strokeStyle = rgba(P.hi, 0.35); c.setLineDash([3, 4]); c.lineWidth = 1; c.beginPath(); c.moveTo(0, thr); c.lineTo(S.w, thr); c.stroke(); c.setLineDash([]);
+        c.beginPath(); buf.forEach(function (v, i) { var x = i / (N - 1) * S.w, y = base - v * amp; if (i) c.lineTo(x, y); else c.moveTo(x, y); });
+        c.strokeStyle = drowsyNow ? P.d : P.c; c.lineWidth = 1.6; c.shadowColor = c.strokeStyle; c.shadowBlur = 6; c.stroke(); c.shadowBlur = 0;
       }
     };
   }
@@ -1262,7 +1266,7 @@ main { position: relative; z-index: 1; display: block; }
       else if (e.key === 'Tab') { var f = [].slice.call(th.querySelectorAll('button,a[href]')), a = document.activeElement; if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
     });
   }
-  [['mini-graph', graph], ['mini-vae', vae], ['mini-cnn', cnn], ['mini-quake', drowse]].forEach(function (m) { var h = document.querySelector('.' + m[0]); if (h) mount(h, h.querySelector('canvas'), m[1]); });
+  [['mini-graph', graph], ['mini-vae', vae], ['mini-cnn', cnn], ['mini-drowsy', drowsy]].forEach(function (m) { var h = document.querySelector('.' + m[0]); if (h) mount(h, h.querySelector('canvas'), m[1]); });
 })();
 </script>
 
