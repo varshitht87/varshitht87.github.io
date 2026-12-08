@@ -50,8 +50,8 @@ h1, h2, h3 { font-weight: 600; text-wrap: balance; }
 @media (hover: hover) and (pointer: fine) { .hire:hover { background: #ee3038; } }
 @media (max-width: 899px) {
   .bar { flex-wrap: wrap; row-gap: 0; }
-  .nav { order: 3; flex: 0 0 100%; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 8px; }
-  .nav a { white-space: nowrap; padding: 0 9px; font-size: 0.8125rem; }
+  .nav { gap: 0; order: 3; flex: 0 0 100%; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 8px; }
+  .nav a { white-space: nowrap; padding: 0 6px; font-size: 0.8125rem; }
 }
 @media (min-width: 900px) { .bar { padding-inline: max(28px, env(safe-area-inset-left, 0px)); } .nav { margin-left: auto; margin-right: 16px; } }
 
@@ -189,11 +189,23 @@ main { position: relative; z-index: 1; display: block; }
 .th-nav button { min-height: 44px; padding: 0 12px; font: 500 0.875rem/1 var(--font-body); color: #f4f6fb; background: rgba(8, 12, 24, 0.85); border: 1px solid rgba(244, 246, 251, 0.5); cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease; }
 .th-nav button:active { transform: scale(0.97); }
 .th-nav button[aria-pressed="true"] { background: #f4f6fb; color: #0b1020; }
-@media (max-width: 480px) { .th-nav { gap: 6px; } .th-nav button { padding: 0 9px; font-size: 0.8125rem; } .th-close { padding: 0 12px; } }
+@media (max-width: 480px) { .th-nav { gap: 6px; } .th-nav button { padding: 0 6px; font-size: 0.8125rem; } .th-close { padding: 0 12px; } }
 @media (max-width: 859px) { .strip { grid-template-columns: minmax(0, 1fr); padding-inline: 14px; } .lower { max-height: 56%; } }
 @media (prefers-reduced-motion: reduce) { .theater, .theater .lb, .lower { transition: none; } }
 
 
+
+/* mac app */
+.app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.app-shot { display: block; width: 100%; height: auto; aspect-ratio: 1456 / 819; border: 1px solid var(--line); border-radius: 16px; background: #151515; }
+.app-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 28px 40px; align-items: start; }
+.app-info p { color: var(--muted); }
+.app-info p + p { margin-top: 10px; }
+.app-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.app-thumbs img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.facts li { padding: 6px 12px; font-size: 0.8125rem; font-weight: 500; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); }
+@media (max-width: 560px) { .app-thumbs { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -205,7 +217,7 @@ main { position: relative; z-index: 1; display: block; }
 <header class="bar">
   <a class="mark" href="#top">Sai Krishna Varshith</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#work">Work</a><a href="#also">Also built</a><a href="#creative">Creative</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    <a href="#work">Work</a><a href="#app">Mac app</a><a href="#also">Also built</a><a href="#creative">Creative</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
   </nav>
   <a class="hire" href="#contact">Hire me</a>
 </header>
@@ -236,6 +248,41 @@ main { position: relative; z-index: 1; display: block; }
         <button class="cell" type="button" aria-label="Play scene: FinQuery, financial news topics"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Text mining and application</span><span class="ft">FinQuery, financial news topics</span><span class="fq">What is the financial news talking about right now, and can headlines be grouped into topics automatically?</span></button>
         <button class="cell" type="button" aria-label="Play scene: YouTube virality across regions"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Prediction and ensembles</span><span class="ft">YouTube virality across regions</span><span class="fq">What separates videos that go viral from those that do not, and does it change by region?</span></button>
         <button class="cell" type="button" aria-label="Play scene: Tram dispatch optimisation"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Reinforcement learning</span><span class="ft">Tram dispatch optimisation</span><span class="fq">Can an agent learn to dispatch trams better than a fixed schedule?</span></button>
+      </div>
+    </div>
+  </section>
+
+    <section class="st" id="app" aria-labelledby="app-h">
+    <div class="in">
+      <div class="sec-head">
+        <span class="rule" aria-hidden="true"></span>
+        <h2 id="app-h">Idle Mode, a Mac app I shipped</h2>
+        <p>A calm, glanceable screen for your Mac when you step away. Time, music, calendar, timers and more, readable from across the room.</p>
+      </div>
+      <div class="panel app">
+        <img class="app-shot" src="assets/idle-dashboard.jpg" alt="Idle Mode dashboard: a grid of tiles with a clock, now playing, calendar, batteries and a timer on a soft gradient." width="1100" height="619">
+        <div class="app-info">
+          <div>
+            <h3 class="ft">What it does</h3>
+            <p>Idle Mode turns the moments you are away from your desk into something worth a glance, a little like StandBy on iPhone. You arrange tiles on a 6 by 4 grid: clock, analog clock, calendar, now playing, batteries, timer, world clock, app shortcuts, system stats and notes.</p>
+            <p>The background moves softly and takes its colours from whatever is playing. It works with Apple Music, Spotify and media in Chrome, Arc, Brave, Edge, Vivaldi and Safari.</p>
+          </div>
+          <div>
+            <h3 class="ft">How it is built</h3>
+            <p>Native Swift and SwiftUI, universal for Apple Silicon and Intel, for macOS 15 and later. Everything stays on the Mac, with no accounts, analytics or tracking.</p>
+            <ul class="facts" style="margin-top:14px"><li>Swift</li><li>SwiftUI</li><li>macOS 15+</li><li>MIT licence</li></ul>
+          </div>
+        </div>
+        <div class="app-thumbs">
+          <img src="assets/idle-clock.jpg" alt="Idle Mode full-screen clock page." width="1100" height="619" loading="lazy">
+          <img src="assets/idle-edit.jpg" alt="Idle Mode while editing tiles on the grid." width="1100" height="619" loading="lazy">
+          <img src="assets/idle-customise.jpg" alt="Idle Mode customise panel with themes and backgrounds." width="1100" height="619" loading="lazy">
+        </div>
+        <div class="cta">
+          <a class="btn" href="https://github.com/varshitht87/Idle-mode-on-mac/releases/latest">Download for Mac</a>
+          <a class="btn ghost" href="https://github.com/varshitht87/Idle-mode-on-mac">View the code</a>
+          <a class="btn ghost" href="https://medium.com/@varshitht87/my-mac-was-boring-when-i-wasnt-looking-so-i-gave-it-a-heartbeat-1f6f8036a012">Read the story</a>
+        </div>
       </div>
     </div>
   </section>
