@@ -274,10 +274,10 @@ main { position: relative; z-index: 1; display: block; }
         <p class="sim">Each frame is a live still. Open one to play its scene. The scenes are illustrations drawn for this page, not project results.</p>
       </div>
       <div class="wins">
-        <button class="cell" type="button" aria-label="Play scene: Steam player-count forecasting"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Forecasting and data pipeline</span><span class="ft">Steam player-count forecasting</span><span class="fq">Built a custom TCN-Attention model to forecast Steam player counts. It beat every baseline it was compared against.</span></button>
+        <button class="cell" type="button" aria-label="Play scene: Steam player-count forecasting"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Forecasting and data pipeline</span><span class="ft">Steam player-count forecasting</span><span class="fq">Benchmarked LSTM, GRU, CNN-LSTM and CNN-Attention-LSTM on CS:GO player counts. The GRU forecast best on a 17-month hold-out, with a MAPE of 10.1%.</span></button>
         <button class="cell" type="button" aria-label="Play scene: FinQuery, financial news topics"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Text mining and application</span><span class="ft">FinQuery, financial news topics</span><span class="fq">Built a Streamlit app that groups live financial headlines into readable topics with TF-IDF and LDA.</span></button>
         <button class="cell" type="button" aria-label="Play scene: YouTube virality across regions"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Prediction and ensembles</span><span class="ft">YouTube virality across regions</span><span class="fq">Built a stacking ensemble that predicts whether a video goes viral, then compared which signals matter in each region.</span></button>
-        <button class="cell" type="button" aria-label="Play scene: Tram dispatch optimisation"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Reinforcement learning</span><span class="ft">Tram dispatch optimisation</span><span class="fq">Compared a fixed-time schedule with Q-learning, Monte Carlo, DDPG and TD3 controllers on a five-station tram network.</span></button>
+        <button class="cell" type="button" aria-label="Play scene: Tram dispatch optimisation"><span class="shot"><canvas aria-hidden="true"></canvas><span class="play">Play scene</span></span><span class="k">Reinforcement learning</span><span class="ft">Tram dispatch optimisation</span><span class="fq">Compared five reinforcement-learning dispatch policies with a fixed timetable on a five-station tram network.</span></button>
       </div>
     </div>
   </section>
@@ -299,7 +299,7 @@ main { position: relative; z-index: 1; display: block; }
           </div>
           <div>
             <h3 class="ft">How it is built</h3>
-            <p>Native Swift and SwiftUI, universal for Apple Silicon and Intel, for macOS 15 and later. Everything stays on the Mac, with no accounts, analytics or tracking.</p>
+            <p>Native Swift and SwiftUI, universal for Apple Silicon and Intel, for macOS 15 and later. Now-playing media is read from browser tabs through AppleScript and JavaScript. Everything stays on the Mac, with no accounts, analytics or tracking.</p>
             <ul class="facts" style="margin-top:14px"><li>Swift</li><li>SwiftUI</li><li>macOS 15+</li><li>MIT licence</li></ul>
           </div>
         </div>
@@ -324,7 +324,7 @@ main { position: relative; z-index: 1; display: block; }
       <div class="mini mini-graph"><canvas aria-hidden="true"></canvas><div class="mt"><span class="k">Graph analysis</span><h3>Twitter network on Neo4j</h3><p>Graph embeddings and similarity with FastRP, KNN and GraphSAGE.</p></div></div>
       <div class="mini mini-vae"><canvas aria-hidden="true"></canvas><div class="mt"><span class="k">Recommender systems</span><h3>Mult-VAE on MyAnimeList</h3><p>A variational autoencoder recommender trained on anime ratings.</p></div></div>
       <div class="mini mini-cnn"><canvas aria-hidden="true"></canvas><div class="mt"><span class="k">Computer vision</span><h3><a href="https://github.com/varshitht87/Tesla-Model-prediction">Tesla model classification</a></h3><p>Transfer learning across four pre-trained CNN backbones to tell Tesla models apart.</p></div></div>
-      <div class="mini mini-quake"><canvas aria-hidden="true"></canvas><div class="mt"><span class="k">Dissertation, in progress</span><h3>Earthquake prediction</h3><p>Fusing several data sources into one machine learning model.</p><button class="act" type="button" data-act>Trigger a tremor</button></div></div>
+      <div class="mini mini-quake"><canvas aria-hidden="true"></canvas><div class="mt"><span class="k">Dissertation, in progress</span><h3>Driver drowsiness detection</h3><p>CNN facial analysis compared with optical flow on the NTHU-DDD dataset.</p><button class="act" type="button" data-act>Close the eyes</button></div></div>
       </div>
       <p class="sim">These four panels are small illustrations drawn for this page, not results.</p>
     </div>
@@ -363,18 +363,18 @@ main { position: relative; z-index: 1; display: block; }
           <h2 class="h2" id="skills-h">Tools and methods</h2>
           <div class="rows">
             <div><span class="k">Data</span><p>SQL, Python, ETL pipelines, REST APIs, automated data collection, preprocessing, statistical interpretation</p></div>
-            <div><span class="k">Libraries</span><p>Pandas, NumPy, Matplotlib, Streamlit</p></div>
-            <div><span class="k">Machine learning</span><p>Forecasting, classification, NLP, recommender systems, graph ML, reinforcement learning</p></div>
-            <div><span class="k">Tools</span><p>Git, VM-hosted databases</p></div>
-            <div><span class="k">Cloud</span><p>AWS Certified Cloud Practitioner<small>Valid to January 2027</small></p></div>
+            <div><span class="k">Libraries</span><p>Pandas, NumPy, Matplotlib, TensorFlow, Streamlit, Flask</p></div>
+            <div><span class="k">Machine learning</span><p>Time-series forecasting, deep learning, classification, NLP, recommender systems, graph ML, reinforcement learning</p></div>
+            <div><span class="k">Tools</span><p>Git, GitHub, Swift and SwiftUI, Claude Code, VM-hosted databases</p></div>
+            <div><span class="k">Cloud</span><p>AWS Certified Cloud Practitioner (CLF-C02)<small>Valid to January 2027. Also worked with GCP and Azure</small></p></div>
           </div>
         </div>
         <div>
           <h2 class="h2">Education and experience</h2>
           <div class="rows">
-            <div><span class="k">2026 to 2027</span><p>MSc Artificial Intelligence<small>Dublin Business School, expected April 2027</small></p></div>
-            <div><span class="k">To 2025</span><p>B.Tech Computer Science and Engineering, AI and ML specialisation<small>VIT Chennai</small></p></div>
-            <div><span class="k">Work</span><p>Customer Assistant at SPAR, Dublin, part-time alongside the MSc<small>Earlier retail and hospitality work in India</small></p></div>
+            <div><span class="k">2026 to 2027</span><p>MSc Artificial Intelligence<small>Dublin Business School, expected April 2027. Dissertation: driver drowsiness detection, CNN facial analysis vs optical flow</small></p></div>
+            <div><span class="k">2021 to 2025</span><p>B.Tech Computer Science and Engineering, AI and ML specialisation<small>VIT Chennai</small></p></div>
+            <div><span class="k">Work</span><p>Customer Assistant at SPAR, Dublin, part-time alongside the MSc<small>Till, stock and customer service, up to 30 hours a week, from May 2026. Earlier retail and hospitality work in India</small></p></div>
           </div>
         </div>
       </div>
@@ -392,7 +392,7 @@ main { position: relative; z-index: 1; display: block; }
         </div>
         <p class="status" id="status" aria-live="polite"></p>
         <p class="links"><a href="https://github.com/varshitht87">GitHub</a><a href="https://www.linkedin.com/in/sai-krishna-varshith">LinkedIn</a><a href="https://www.instagram.com/varshith.77/">Instagram</a></p>
-        <p class="muted">CV available on request.</p>
+        <p><a class="btn ghost" href="Sai_Krishna_Varshith_Tirumalasetty_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a></p>
       </div>
     </div>
   </section>
@@ -864,7 +864,7 @@ main { position: relative; z-index: 1; display: block; }
         c.font = '600 12px ' + SANS; c.textBaseline = 'alphabetic';
         c.fillStyle = rgba(P.ink,0.85); c.fillText('Forecast starts here', clamp(nowX + 8, rg.x0, rg.x1 - 130), top - 24);
         var last = pts[pts.length - 1];
-        if (last) { var ys = [['Hybrid', P.hi, yv(last.h)], ['Baseline', P.c, yv(last.b)], ['Actual', rgba(P.ink,0.8), yv(last.t)]].sort(function (a, b) { return a[2] - b[2]; });
+        if (last) { var ys = [['GRU', P.hi, yv(last.h)], ['Baseline', P.c, yv(last.b)], ['Actual', rgba(P.ink,0.8), yv(last.t)]].sort(function (a, b) { return a[2] - b[2]; });
           for (var q = 1; q < 3; q++) if (ys[q][2] - ys[q - 1][2] < 18) ys[q][2] = ys[q - 1][2] + 18;
           ys.forEach(function (l) { c.fillStyle = l[1]; c.textAlign = 'right'; c.fillText(l[0], rg.x1, l[2] - 8); }); c.textAlign = 'left'; }
         c.font = '12px ' + SANS; c.fillStyle = rgba(P.mu,0.7); c.fillText('Hover or tap to move where the forecast starts', rg.x0, rg.y1 + 6);
@@ -1191,21 +1191,30 @@ main { position: relative; z-index: 1; display: block; }
       }
     };
   }
-  function quake() {
-    var buf = [], burst = 0, R = rng(91), N = 220;
-    for (var i = 0; i < N; i++) buf.push(0);
+  function drowse() {
+    var T = 0, open = 1, shut = 0, trace = [], N = 120, i;
+    for (i = 0; i < N; i++) trace.push(1);
     return {
       step: function (S, dt) {
-        if (S.click || (R() < dt * 0.22)) burst = 1;
-        burst = Math.max(0, burst - dt * 0.35);
-        var n = Math.max(1, Math.round(dt * 70));
-        for (var i = 0; i < n; i++) { var s = (R() - 0.5) * 0.1 + Math.sin(S.t * 40 + i) * 0.04 * burst * 4 + (R() - 0.5) * burst * burst * 1.3 * Math.sin(S.t * 22); buf.push(s); buf.shift(); }
+        T += dt; if (S.click) shut = 1.8; shut = Math.max(0, shut - dt);
+        var ph = T % 3.4, blink = ph < 0.22 ? Math.sin(ph / 0.22 * Math.PI) : 0;
+        var target = shut > 0 ? 0.1 : 1 - blink * 0.95;
+        open += (target - open) * Math.min(1, dt * 12);
+        var n = Math.max(1, Math.round(dt * 40)); for (i = 0; i < n; i++) { trace.push(open); trace.shift(); }
       },
       draw: function (S) {
-        var c = S.ctx, mid = S.h / 2; c.strokeStyle = rgba(P.ink,0.1); c.lineWidth = 1; c.beginPath(); c.moveTo(0, mid); c.lineTo(S.w, mid); c.stroke();
-        c.beginPath(); buf.forEach(function (v, i) { var x = i / (N - 1) * S.w, y = mid + v * S.h * 0.45; if (i) c.lineTo(x, y); else c.moveTo(x, y); });
-        c.strokeStyle = burst > 0.25 ? P.d : P.c; c.lineWidth = 1.6; c.shadowColor = c.strokeStyle; c.shadowBlur = 8; c.stroke(); c.shadowBlur = 0;
-        
+        var c = S.ctx, cx = S.w * 0.27, cy = S.h * 0.5, hw = Math.min(S.w * 0.2, 58), hh = Math.min(S.h * 0.3, 34), warn = shut > 0;
+        var col = warn ? P.d : rgba(P.ink, 0.85), o = Math.max(0.04, open);
+        c.save(); c.beginPath(); c.moveTo(cx - hw, cy); c.quadraticCurveTo(cx, cy - 2 * hh * o, cx + hw, cy); c.quadraticCurveTo(cx, cy + 1.5 * hh * (0.3 + 0.7 * o), cx - hw, cy); c.closePath(); c.clip();
+        c.fillStyle = rgba(P.ink, 0.06); c.fillRect(cx - hw, cy - hh * 2, hw * 2, hh * 4);
+        c.fillStyle = warn ? rgba(P.d, 0.5) : rgba(P.c, 0.9); c.beginPath(); c.arc(cx, cy, hh * 0.78, 0, 6.2832); c.fill();
+        c.fillStyle = '#0a0a0a'; c.beginPath(); c.arc(cx, cy, hh * 0.34, 0, 6.2832); c.fill(); c.restore();
+        c.strokeStyle = col; c.lineWidth = 1.6; c.beginPath(); c.moveTo(cx - hw, cy); c.quadraticCurveTo(cx, cy - 2 * hh * o, cx + hw, cy); c.quadraticCurveTo(cx, cy + 1.5 * hh * (0.3 + 0.7 * o), cx - hw, cy); c.stroke();
+        var x0 = S.w * 0.56, x1 = S.w * 0.96, y0 = S.h * 0.2, y1 = S.h * 0.8;
+        c.strokeStyle = rgba(P.ink, 0.18); c.lineWidth = 1; c.setLineDash([3, 4]); var ty = y1 - (y1 - y0) * 0.35; c.beginPath(); c.moveTo(x0, ty); c.lineTo(x1, ty); c.stroke(); c.setLineDash([]);
+        c.beginPath(); trace.forEach(function (v, k) { var x = x0 + k / (N - 1) * (x1 - x0), y = y1 - (y1 - y0) * v; if (k) c.lineTo(x, y); else c.moveTo(x, y); });
+        c.strokeStyle = warn ? P.d : P.c; c.lineWidth = 1.6; c.stroke();
+        c.fillStyle = rgba(P.mu, 1); c.font = '10px ' + SANS; c.fillText('eye openness', x0, y0 - 6);
       }
     };
   }
@@ -1216,10 +1225,10 @@ main { position: relative; z-index: 1; display: block; }
   map.forEach(function (m) { var h = document.querySelector(m[0]); if (h) mount(h, h.querySelector('canvas.bg'), m[1]); });
   /* contact sheet frames and the full-screen scene */
   var P4 = [
-    { make: steam, kind: 'Forecasting and data pipeline', title: 'Steam player-count forecasting', ask: 'Can player counts for Steam games be forecast reliably, and which model does it best?', built: 'An end-to-end pipeline, from automated data collection to a custom TCN-Attention hybrid model benchmarked against standard baselines.', out: 'The hybrid outperformed every baseline it was compared against.', code: 'https://github.com/varshitht87/Steam-Player-Count-Forecasting-using-Deep-Learning', flow: ['Collect, automated', 'Store, VM-hosted database', 'Preprocess', 'Model', 'Compare to baselines'], facts: [['STACK', 'Python, SQL, Pandas'], ['METHOD', 'TCN-Attention hybrid'], ['DOMAIN', 'Forecasting']], act: 'Move the forecast start' },
-    { make: fin, kind: 'Text mining and application', title: 'FinQuery, financial news topics', ask: 'What is the financial news talking about right now, and can headlines be grouped into topics automatically?', built: 'A Streamlit app that pulls live financial news headlines and clusters them into topics using TF-IDF and LDA.', out: 'A working tool that turns a stream of headlines into readable topic groups.', code: 'https://github.com/varshitht87/FinQuery', flow: ['Live headlines', 'TF-IDF and LDA', 'Topics in Streamlit'], facts: [['STACK', 'Python, Streamlit'], ['METHOD', 'TF-IDF, LDA topic modelling'], ['DOMAIN', 'Financial news']], act: 'Group or shuffle headlines' },
-    { make: yt, kind: 'Prediction and ensembles', title: 'YouTube virality across regions', ask: 'What separates videos that go viral from those that do not, and does it change by region?', built: 'An end-to-end pipeline with scheduled data fetching and a stacking ensemble that predicts whether a video goes viral.', out: 'A cross-region comparison showing which signals carry the prediction.', code: 'https://github.com/varshitht87/youtube_video_prediction', flow: ['Scheduled data fetching', 'Features', 'Stacking ensemble', 'Virality prediction'], facts: [['STACK', 'Python'], ['METHOD', 'Stacking ensemble, feature engineering'], ['DOMAIN', 'Video, multi-region']], act: 'Send a video through' },
-    { make: tram, kind: 'Reinforcement learning', title: 'Tram dispatch optimisation', ask: 'Can an agent learn to dispatch trams better than a fixed schedule?', built: 'A custom environment for a five-station tram network, with a fixed-time baseline compared against Q-learning, Monte Carlo, DDPG and TD3 controllers.', out: 'A like-for-like comparison of five controllers on one network, from an operations problem turned into states, actions and rewards.', code: 'https://github.com/varshitht87/tram_simulation', flow: ['Custom environment', 'Five controllers', 'Compare methods'], facts: [['STACK', 'Python, Gymnasium'], ['METHOD', 'Q-learning, Monte Carlo, DDPG, TD3'], ['DOMAIN', 'Operations']], act: 'Add a rush' }
+    { make: steam, kind: 'Forecasting and data pipeline', title: 'Steam player-count forecasting', ask: 'Can player counts for Steam games be forecast reliably, and which model does it best?', built: 'An end-to-end pipeline, from automated data collection to LSTM, GRU, CNN-LSTM and CNN-Attention-LSTM models benchmarked on CS:GO player data.', out: 'The GRU forecast best on a 17-month hold-out: MAPE 10.1% and MAE 66.7K players.', code: 'https://github.com/varshitht87/Steam-Player-Count-Forecasting-using-Deep-Learning', flow: ['Collect, automated', 'Store, VM-hosted database', 'Preprocess', 'Model', 'Compare four models'], facts: [['STACK', 'Python, SQL, Pandas'], ['METHOD', 'LSTM, GRU, CNN-LSTM, CNN-Attention-LSTM'], ['DOMAIN', 'Forecasting']], act: 'Move the forecast start' },
+    { make: fin, kind: 'Text mining and application', title: 'FinQuery, financial news topics', ask: 'What is the financial news talking about right now, and can headlines be grouped into topics automatically?', built: 'A team project: a Streamlit app that pulls live financial news headlines and clusters them into topics using TF-IDF and LDA, with the topic count chosen from perplexity, coherence and diversity rather than by inspection.', out: 'A working tool that turns a stream of headlines into readable topic groups.', code: 'https://github.com/varshitht87/FinQuery', flow: ['Live headlines', 'TF-IDF and LDA', 'Topics in Streamlit'], facts: [['STACK', 'Python, Streamlit'], ['METHOD', 'TF-IDF, LDA topic modelling'], ['DOMAIN', 'Financial news']], act: 'Group or shuffle headlines' },
+    { make: yt, kind: 'Prediction and ensembles', title: 'YouTube virality across regions', ask: 'What separates videos that go viral from those that do not, and does it change by region?', built: 'An end-to-end pipeline: automated YouTube API collection on a GCP VM into a dataset of about 4,000 videos, then engineered tag, duration and timing features for a stacked RF, XGBoost and LR model that predicts whether a video goes viral.', out: 'A cross-region comparison showing which signals carry the prediction.', code: 'https://github.com/varshitht87/youtube_video_prediction', flow: ['API collection on a GCP VM', 'Features', 'Stacking ensemble', 'Virality prediction'], facts: [['STACK', 'Python, GCP VM'], ['METHOD', 'Stacked RF, XGBoost and LR; feature engineering'], ['DOMAIN', 'Video, multi-region']], act: 'Send a video through' },
+    { make: tram, kind: 'Reinforcement learning', title: 'Tram dispatch optimisation', ask: 'Can an agent learn to dispatch trams better than a fixed schedule?', built: 'A team project: a custom environment for a five-station tram network, with a fixed timetable compared against five reinforcement-learning dispatch policies, including Q-learning, Monte Carlo, DDPG and TD3.', out: 'A like-for-like comparison of the policies with the timetable on passenger wait time and cost.', code: 'https://github.com/varshitht87/tram_simulation', flow: ['Custom environment', 'Five RL policies', 'Compare with the timetable'], facts: [['STACK', 'Python, Gymnasium'], ['METHOD', 'Reinforcement learning, incl. Q-learning, DDPG, TD3'], ['DOMAIN', 'Operations']], act: 'Add a rush' }
   ];
   var cells = document.querySelectorAll('.cell');
   cells.forEach(function (cell, i) { var shot = cell.querySelector('.shot'); mount(shot, shot.querySelector('canvas'), P4[i].make); });
@@ -1253,7 +1262,7 @@ main { position: relative; z-index: 1; display: block; }
       else if (e.key === 'Tab') { var f = [].slice.call(th.querySelectorAll('button,a[href]')), a = document.activeElement; if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } }
     });
   }
-  [['mini-graph', graph], ['mini-vae', vae], ['mini-cnn', cnn], ['mini-quake', quake]].forEach(function (m) { var h = document.querySelector('.' + m[0]); if (h) mount(h, h.querySelector('canvas'), m[1]); });
+  [['mini-graph', graph], ['mini-vae', vae], ['mini-cnn', cnn], ['mini-quake', drowse]].forEach(function (m) { var h = document.querySelector('.' + m[0]); if (h) mount(h, h.querySelector('canvas'), m[1]); });
 })();
 </script>
 
